@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priyal Gupta | CV Portfolio</title>
+  <style>
+    :root {
+      --navy: #071a33;
+      --navy-2: #102a4c;
+      --gold: #b99545;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d9dee8;
+      --soft: #f6f8fb;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--soft);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 16px 7%;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 26px rgba(7, 26, 51, 0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: #536174;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: var(--navy);
+    }
+
+    .cv-shell {
+      width: min(1180px, 86%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 44px;
+      align-items: stretch;
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-main {
+      padding: 44px;
+      background: var(--navy);
+      color: var(--white);
+      border-left: 5px solid var(--gold);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 7vw, 86px);
+      font-weight: 500;
+      line-height: 0.98;
+      margin-bottom: 18px;
+    }
+
+    .role {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .summary {
+      max-width: 850px;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 11px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .button.primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .button:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--gold);
+    }
+
+    .photo-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px;
+    }
+
+    .photo {
+      height: 430px;
+      background:
+        linear-gradient(rgba(7, 26, 51, 0.02), rgba(7, 26, 51, 0.05)),
+        url("WhatsApp Image 2026-06-18 at 00.19.27.jpeg");
+      background-size: cover;
+      background-position: center 31%;
+    }
+
+    .contact-strip {
+      display: grid;
+      gap: 8px;
+      padding-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 46px;
+      align-items: start;
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 500;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      max-width: 900px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .cv-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--navy);
+      padding: 26px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .four-col {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .meta {
+      color: var(--gold);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      background: #f2f5f9;
+      border: 1px solid #e3e8f0;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: #c7cfdb;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .dot {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      background: var(--white);
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 900;
+      z-index: 1;
+    }
+
+    ul {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    li {
+      list-style: none;
+      position: relative;
+      padding-left: 16px;
+      color: var(--muted);
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 5px;
+      height: 5px;
+      background: var(--navy);
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .value {
+      display: grid;
+      place-items: center;
+      min-height: 88px;
+      padding: 16px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--navy);
+      color: var(--navy);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .vision {
+      background: var(--navy);
+      color: var(--white);
+      border-left: 5px solid var(--gold);
+      padding: 34px;
+    }
+
+    .vision h2 {
+      color: var(--white);
+    }
+
+    .vision p {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 18px;
+    }
+
+    .contact-area {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 26px;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .contact-link {
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    button {
+      min-height: 44px;
+      border: 0;
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 24px 0 36px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        position: static;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero,
+      .section-grid,
+      .contact-area {
+        grid-template-columns: 1fr;
+      }
+
+      .four-col,
+      .values {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .photo {
+        height: 520px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cv-shell {
+        width: 90%;
+      }
+
+      .hero-main,
+      .vision {
+        padding: 28px;
+      }
+
+      .two-col,
+      .four-col,
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+      .photo {
+        height: 390px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Priyal Gupta home">
+      <span class="brand-mark">PG</span>
+      <span>Priyal Gupta</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#profile">Profile</a>
+      <a href="#education">Education</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top" class="cv-shell">
+    <section class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">Curriculum Vitae</p>
+        <h1>Priyal Gupta</h1>
+        <p class="role">Mathematical Finance | Economics | Business & Strategy</p>
+        <p class="summary">
+          Mathematics graduate from Shiv Nadar University with a specialization
+          in Mathematical Finance and a minor in Economics. Strong foundation in
+          quantitative analysis, financial research, regression analysis,
+          business strategy, and data-driven decision-making, with a creative
+          approach to problem-solving.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#contact">Contact</a>
+          <a class="button" href="#research">View Research</a>
+          <a class="button" href="#skills">View Skills</a>
+        </div>
+      </div>
+
+      <aside class="photo-card">
+        <div class="photo" role="img" aria-label="Portrait of Priyal Gupta"></div>
+        <div class="contact-strip">
+          <span>Email: ppriyal.guptaa@gmail.com</span>
+          <span>Phone: 7985005145</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="profile">
+      <div class="section-grid">
+        <p class="section-label">Profile</p>
+        <div class="stack">
+          <h2>Professional Summary</h2>
+          <p class="lead">
+            I am interested in quantitative finance, economics, financial
+            markets, investment analysis, business strategy, and research-driven
+            decision-making. My academic background has helped me develop strong
+            analytical, statistical, and problem-solving abilities.
+          </p>
+          <div class="two-col">
+            <article class="cv-card">
+              <h3>Analytical Focus</h3>
+              <p>
+                I work well with structured problems, financial concepts,
+                quantitative models, market research, and evidence-based
+                interpretation.
+              </p>
+            </article>
+            <article class="cv-card">
+              <h3>Creative Perspective</h3>
+              <p>
+                Sketching, painting, crochet, cooking, and sport help me bring
+                patience, originality, discipline, and visual thinking into my
+                work.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-grid">
+        <p class="section-label">Education</p>
+        <div class="stack">
+          <h2>Academic Background</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="dot">01</div>
+              <article class="cv-card">
+                <h3>Bachelor of Science (Research) in Mathematics</h3>
+                <p class="meta">Shiv Nadar University, Delhi NCR</p>
+                <div class="chips">
+                  <span class="chip">Minor: Economics</span>
+                  <span class="chip">Specialization: Mathematical Finance</span>
+                </div>
+              </article>
+            </div>
+            <div class="timeline-item">
+              <div class="dot">02</div>
+              <article class="cv-card">
+                <h3>Class XII (PCM)</h3>
+                <p class="meta">The Jain International School, Kalyanpur, Kanpur</p>
+                <span class="chip">Percentage: 75.2%</span>
+              </article>
+            </div>
+            <div class="timeline-item">
+              <div class="dot">03</div>
+              <article class="cv-card">
+                <h3>Class X (CBSE)</h3>
+                <p class="meta">Delhi Public School, Kalyanpur, Kanpur</p>
+                <span class="chip">Percentage: 92.93%</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="section-grid">
+        <p class="section-label">Research</p>
+        <div class="stack">
+          <h2>Academic & Research Work</h2>
+          <div class="two-col">
+            <article class="cv-card">
+              <p class="meta">Key Finance Project</p>
+              <h3>CAPM vs Fama-French Three-Factor Model in the Indian Equity Market</h3>
+              <p>
+                Conducted an empirical comparison of CAPM and the Fama-French
+                Three-Factor Model to evaluate their explanatory power in
+                estimating stock returns and identifying risk factors affecting
+                investment performance in the Indian equity market.
+              </p>
+              <div class="chips">
+                <span class="chip">CAPM</span>
+                <span class="chip">Fama-French</span>
+                <span class="chip">Asset Pricing</span>
+                <span class="chip">Regression Analysis</span>
+                <span class="chip">Equity Markets</span>
+              </div>
+            </article>
+            <article class="cv-card">
+              <p class="meta">Survey & Regression Study</p>
+              <h3>Food Quality in College Messes and Student Health</h3>
+              <p>
+                Designed a survey and questionnaire to examine how mess food
+                quality affects student health. The project included primary
+                data collection, data cleaning, response organization,
+                regression analysis, and interpretation of health-related
+                patterns.
+              </p>
+              <div class="chips">
+                <span class="chip">Survey Design</span>
+                <span class="chip">Questionnaire</span>
+                <span class="chip">Data Cleaning</span>
+                <span class="chip">Regression Analysis</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-grid">
+        <p class="section-label">Skills</p>
+        <div class="stack">
+          <h2>Core Competencies</h2>
+          <div class="four-col">
+            <article class="cv-card">
+              <h3>Quantitative & Analytical</h3>
+              <ul>
+                <li>Financial Analysis</li>
+                <li>Asset Pricing Models</li>
+                <li>Statistical Analysis</li>
+                <li>Quantitative Research</li>
+                <li>Regression Analysis</li>
+                <li>Data Interpretation</li>
+                <li>Mathematical Modelling</li>
+              </ul>
+            </article>
+            <article class="cv-card">
+              <h3>Business & Finance</h3>
+              <ul>
+                <li>Investment Analysis</li>
+                <li>Financial Markets</li>
+                <li>Economics</li>
+                <li>Business Strategy</li>
+                <li>Market Research</li>
+              </ul>
+            </article>
+            <article class="cv-card">
+              <h3>Technical</h3>
+              <ul>
+                <li>Microsoft Excel</li>
+                <li>PowerPoint</li>
+                <li>Data Analysis</li>
+                <li>Financial Modelling</li>
+                <li>Survey Research</li>
+                <li>Research Tools</li>
+              </ul>
+            </article>
+            <article class="cv-card">
+              <h3>Professional</h3>
+              <ul>
+                <li>Problem Solving</li>
+                <li>Critical Thinking</li>
+                <li>Communication</li>
+                <li>Leadership</li>
+                <li>Team Collaboration</li>
+                <li>Adaptability</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hobbies">
+      <div class="section-grid">
+        <p class="section-label">Hobbies</p>
+        <div class="stack">
+          <h2>Hobbies & Personal Interests</h2>
+          <div class="two-col">
+            <article class="cv-card">
+              <h3>Creative Pursuits</h3>
+              <p>
+                I enjoy sketching, painting, and self-taught crochet artistry.
+                These hobbies give me space to slow down, observe details, and
+                express ideas visually. They also strengthen patience,
+                precision, and creative problem-solving, qualities that support
+                both my academic and professional work.
+              </p>
+            </article>
+            <article class="cv-card">
+              <h3>Basketball</h3>
+              <p>
+                Basketball has been an important part of my personal growth. It
+                has helped me build discipline, teamwork, resilience, and the
+                ability to stay focused under pressure. I value the energy,
+                coordination, and confidence that come from playing a team
+                sport.
+              </p>
+            </article>
+            <article class="cv-card">
+              <h3>Cooking & Mindful Nutrition</h3>
+              <p>
+                I enjoy preparing nutritious and flavorful meals. Cooking allows
+                me to combine creativity with mindful nutrition, experiment with
+                balance and taste, and maintain a healthy lifestyle through
+                thoughtful everyday choices.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="values">
+      <div class="section-grid">
+        <p class="section-label">Values</p>
+        <div class="stack">
+          <h2>Personal Values</h2>
+          <div class="values">
+            <div class="value">Curiosity</div>
+            <div class="value">Continuous Learning</div>
+            <div class="value">Creativity</div>
+            <div class="value">Integrity</div>
+            <div class="value">Discipline</div>
+            <div class="value">Excellence</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="section-grid">
+        <p class="section-label">Vision</p>
+        <div class="vision">
+          <h2>Career Vision</h2>
+          <p>
+            To leverage quantitative analysis, financial research, and strategic
+            thinking to contribute meaningfully to finance, investment, and
+            business decision-making while continuously learning and creating
+            positive impact.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-grid">
+        <p class="section-label">Contact</p>
+        <div class="stack">
+          <h2>Contact</h2>
+          <p class="lead">
+            Thank you for visiting my CV portfolio. I welcome opportunities to
+            connect, collaborate, and contribute to meaningful projects in
+            finance, business, and research.
+          </p>
+          <div class="contact-area">
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:ppriyal.guptaa@gmail.com">Email: ppriyal.guptaa@gmail.com</a>
+              <a class="contact-link" href="tel:7985005145">Phone: 7985005145</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Priyal Gupta | Mathematical Finance, Economics, Business & Strategy</p>
+    </footer>
+  </main>
+</body>
+</html>
